@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MesaAI - Inteligencia para Avaliacoes</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <span class="brand-mark">M</span>
+          <div>
+            <strong>MesaAI</strong>
+            <small>Reputacao para restaurantes</small>
+          </div>
+        </div>
+
+        <nav class="nav-list" aria-label="Navegacao principal">
+          <a class="active" href="#analise">Analise</a>
+          <a href="#temas">Temas</a>
+          <a href="#respostas">Respostas</a>
+          <a href="#historico">Historico</a>
+        </nav>
+
+        <section class="operator-card">
+          <span>Modo</span>
+          <strong id="modeLabel">Demo local</strong>
+          <p>Com GROQ_API_KEY ou OPENAI_API_KEY no .env, o painel usa IA real automaticamente.</p>
+        </section>
+      </aside>
+
+      <section class="workspace">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Painel inteligente</p>
+            <h1>Transforme avaliacoes em decisoes de operacao.</h1>
+          </div>
+          <div class="toolbar">
+            <button id="loadSampleButton" class="ghost-button" type="button">Carregar exemplo</button>
+            <button id="exportReportButton" class="ghost-button" type="button">Exportar relatorio</button>
+          </div>
+        </header>
+
+        <section id="analise" class="analysis-grid">
+          <form class="input-panel" id="reviewForm">
+            <div class="profile-grid">
+              <label>
+                Nome do restaurante
+                <input id="restaurantName" name="restaurantName" placeholder="Ex: Mesa da Vila" />
+              </label>
+              <label>
+                Tipo
+                <select id="restaurantType" name="restaurantType">
+                  <option value="">Selecione</option>
+                  <option>Hamburgueria</option>
+                  <option>Pizzaria</option>
+                  <option>Cafeteria</option>
+                  <option>Marmitaria</option>
+                  <option>Restaurante casual</option>
+                  <option>Delivery</option>
+                </select>
+              </label>
+              <label>
+                Regiao
+                <input id="location" name="location" placeholder="Ex: Centro, Sao Paulo" />
+              </label>
+              <label>
+                Tom das respostas
+                <select id="responseTone" name="responseTone">
+                  <option value="acolhedor">Acolhedor</option>
+                  <option value="formal">Formal</option>
+                  <option value="direto">Direto</option>
+                  <option value="descontraido">Descontraido</option>
+                </select>
+              </label>
+            </div>
+
+            <label for="reviews">Avaliacoes dos clientes</label>
+            <div id="emptyState" class="empty-state">
+              <strong>Cole avaliacoes ou importe um CSV.</strong>
+              <span>O painel vai encontrar padroes de comida, entrega, atendimento, preco e reputacao.</span>
+            </div>
+            <textarea id="reviews" name="reviews" placeholder="Cole aqui avaliacoes do Google, iFood, Instagram ou WhatsApp..."></textarea>
+            <div class="form-footer">
+              <span id="charCount">0 caracteres</span>
+              <div class="button-group">
+                <input id="csvInput" type="file" accept=".csv,text/csv" hidden />
+                <button id="importCsvButton" class="ghost-button" type="button">Importar CSV</button>
+                <button id="analyzeButton" type="submit">Analisar</button>
+              </div>
+            </div>
+          </form>
+
+          <section class="score-panel" aria-live="polite">
+            <div class="score-ring" id="scoreRing" style="--score: 72">
+              <span id="scoreValue">72</span>
+            </div>
+            <div>
+              <p class="eyebrow">Sentimento geral</p>
+              <h2 id="averageTone">positivo com atritos operacionais</h2>
+              <p id="summary">Cole avaliacoes e rode uma analise para revelar padroes, gargalos e oportunidades.</p>
+            </div>
+          </section>
+        </section>
+
+        <section id="temas" class="dashboard-grid">
+          <article class="panel">
+            <div class="panel-heading">
+              <h2>Temas recorrentes</h2>
+              <span id="reviewCount">8 avaliacoes</span>
+            </div>
+            <div id="themesList" class="themes-list"></div>
+          </article>
+
+          <article class="panel">
+            <div class="panel-heading">
+              <h2>Plano da semana</h2>
+            </div>
+            <ol id="actionsList" class="action-list"></ol>
+          </article>
+
+          <article class="panel compact">
+            <h2>Elogios</h2>
+            <div id="praisedList" class="tag-list"></div>
+          </article>
+
+          <article class="panel compact">
+            <h2>Reclamacoes</h2>
+            <div id="complaintsList" class="tag-list warning"></div>
+          </article>
+        </section>
+
+        <section class="insight-grid">
+          <article class="panel comparison-panel">
+            <div class="panel-heading">
+              <h2>Comparacao</h2>
+              <span>analise atual vs anterior</span>
+            </div>
+            <div id="comparisonPanel" class="comparison-content"></div>
+          </article>
+
+          <article class="panel campaign-panel">
+            <div class="panel-heading">
+              <h2>Campanha sugerida</h2>
+              <span>acao de marketing</span>
+            </div>
+            <div id="campaignPanel" class="campaign-content"></div>
+          </article>
+        </section>
+
+        <section id="respostas" class="panel responses-panel">
+          <div class="panel-heading">
+            <h2>Respostas prontas</h2>
+            <span>para reputacao publica</span>
+          </div>
+          <div id="responsesList" class="responses-list"></div>
+        </section>
+
+        <section id="historico" class="panel history-panel">
+          <div class="panel-heading">
+            <h2>Historico local</h2>
+            <span>ultimas analises neste navegador</span>
+          </div>
+          <div id="historyList" class="history-list"></div>
+        </section>
+      </section>
+    </main>
+
+    <script src="/js/app.js" type="module"></script>
+  </body>
+</html>
